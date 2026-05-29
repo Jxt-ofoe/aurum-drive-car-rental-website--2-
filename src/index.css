@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --gold: #d4aa55;
+  --text: #f7f1e3;
+  --muted: #bcb4a3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top, rgba(212, 170, 85, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(212, 170, 85, 0.08), transparent 22%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(212, 170, 85, 0.9);
+  color: #0b0b0b;
+}
+
+.font-display {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #f8e5b1 0%, #d4aa55 45%, #fff4d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-ring {
+  box-shadow:
+    0 0 0 1px rgba(212, 170, 85, 0.15),
+    0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.section-fade {
+  opacity: 0;
+  transform: translateY(36px) scale(0.985);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.section-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.luxury-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-sheen::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 38%;
+  height: 280%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  transition: transform 0.95s ease;
+  pointer-events: none;
+}
+
+.luxury-sheen:hover::after {
+  transform: translateX(270%) rotate(18deg);
+}
+
+.soft-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-card {
+  animation: float 6s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8a6a2b, #d4aa55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .section-fade,
+  .luxury-sheen::after,
+  .float-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
